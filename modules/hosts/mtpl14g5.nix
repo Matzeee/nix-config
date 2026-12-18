@@ -4,7 +4,7 @@ let
   hw = inputs.nixos-hardware.nixosModules;
 in
 {
-  flake.modules.nixos.host-mtpl14 = {
+  flake.modules.nixos.host-mtpl14g5 = {
     imports = [
       m.base
       m.disko-layout
@@ -21,10 +21,10 @@ in
       hw.common-pc-laptop
       hw.common-pc-ssd
 
-      ../../hosts/mtpl14/hardware-configuration.nix
+      ../../hosts/mtpl14g5/hardware-configuration.nix
     ];
 
-    networking.hostName = "mtpl14";
+    networking.hostName = "mtpl14g5";
 
     users.users.matthias = {
       isNormalUser = true;
@@ -34,7 +34,7 @@ in
     system.stateVersion = "26.11";
   };
 
-  flake.nixosConfigurations.mtpl14 = inputs.nixpkgs.lib.nixosSystem {
-    modules = [ m.host-mtpl14 ];
+  flake.nixosConfigurations.mtpl14g5 = inputs.nixpkgs.lib.nixosSystem {
+    modules = [ m.host-mtpl14g5 ];
   };
 }
