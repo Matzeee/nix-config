@@ -15,7 +15,7 @@
     # Pinned release. If evaluation complains about
     # boot.initrd.systemd.enable, use a newer tag or the main branch.
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/1.2.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

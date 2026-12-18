@@ -16,7 +16,7 @@
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      users.myuser.imports = [ config.flake.modules.homeManager.base ];
+      users.matthias.imports = [ config.flake.modules.homeManager.base ];
     };
   };
 }
