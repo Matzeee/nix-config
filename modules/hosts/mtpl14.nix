@@ -1,0 +1,40 @@
+{ inputs, config, ... }:
+let
+  m = config.flake.modules.nixos;
+  hw = inputs.nixos-hardware.nixosModules;
+in
+{
+  flake.modules.nixos.host-mtpl14 = {
+    imports = [
+      m.base
+      m.disko-layout
+      m.power
+      m.desktop-kde
+      m.home-manager
+      # m.secureboot   # <- uncomment in Phase 4
+
+      # No L14 Gen 5 profile exists in nixos-hardware; generic modules instead.
+      # (lenovo-thinkpad-l14-amd targets the first-generation L14 AMD.)
+      hw.common-cpu-amd
+      hw.common-cpu-amd-pstate
+      hw.common-gpu-amd
+      hw.common-pc-laptop
+      hw.common-pc-ssd
+
+      ../../hosts/mtpl14/hardware-configuration.nix
+    ];
+
+    networking.hostName = "mtpl14";
+
+    users.users.matthias = {
+      isNormalUser = true;
+      extraGroups = [ "wheel" "networkmanager" ];
+    };
+
+    system.stateVersion = "26.11";
+  };
+
+  flake.nixosConfigurations.mtpl14 = inputs.nixpkgs.lib.nixosSystem {
+    modules = [ m.host-mtpl14 ];
+  };
+}

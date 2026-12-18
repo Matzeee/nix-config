@@ -1,0 +1,22 @@
+{ inputs, config, ... }:
+{
+  flake.modules.homeManager.base = {
+    home.stateVersion = "26.11";
+    programs.git = {
+      enable = true;
+      settings.user = {
+        name = "Matzeee";
+        email = "6171490+Matzeee@users.noreply.github.com";
+      };
+    };
+  };
+
+  flake.modules.nixos.home-manager = {
+    imports = [ inputs.home-manager.nixosModules.home-manager ];
+    home-manager = {
+      useGlobalPkgs = true;
+      useUserPackages = true;
+      users.myuser.imports = [ config.flake.modules.homeManager.base ];
+    };
+  };
+}
