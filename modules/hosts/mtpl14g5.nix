@@ -11,7 +11,7 @@ in
       m.power
       m.desktop-kde
       m.home-manager
-      # m.secureboot   # <- uncomment in Phase 4
+      m.secureboot   # <- uncomment in Phase 4
 
       # No L14 Gen 5 profile exists in nixos-hardware; generic modules instead.
       # (lenovo-thinkpad-l14-amd targets the first-generation L14 AMD.)
