@@ -16,7 +16,10 @@
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      users.matthias.imports = [ config.flake.modules.homeManager.base ];
+      users.matthias.imports = [
+        config.flake.modules.homeManager.base
+        config.flake.modules.homeManager.firefox
+      ];
     };
   };
 }
