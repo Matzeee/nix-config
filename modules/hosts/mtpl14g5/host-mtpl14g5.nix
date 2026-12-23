@@ -21,7 +21,7 @@ in
       hw.common-pc-laptop
       hw.common-pc-ssd
 
-      ../../hosts/mtpl14g5/hardware-configuration.nix
+      ../../../hosts/mtpl14g5/hardware-configuration.nix
     ];
 
     networking.hostName = "mtpl14g5";
