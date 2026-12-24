@@ -7,7 +7,10 @@ in
   flake.modules.nixos.host-mtpl14g5 = {
     imports = [
       m.base
+      m.boot
+      m.laptop
       m.disko-layout
+      m.btrfs
       m.power
       m.desktop-kde
       m.home-manager
