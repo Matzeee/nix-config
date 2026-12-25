@@ -9,12 +9,12 @@ in
       m.base
       m.boot
       m.laptop
-      m.disko-layout
+      m.disko-luks-btrfs
       m.btrfs
-      m.power
+      m.laptop-power
       m.desktop-kde
       m.home-manager
-      m.secureboot   # <- uncomment in Phase 4
+      m.secureboot   # comment out for a first install, see docs/install.md
 
       # No L14 Gen 5 profile exists in nixos-hardware; generic modules instead.
       # (lenovo-thinkpad-l14-amd targets the first-generation L14 AMD.)

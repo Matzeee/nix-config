@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.power = {
+  flake.modules.nixos.laptop-power = {
     services.power-profiles-daemon.enable = false;
     services.tlp = {
       enable = true;

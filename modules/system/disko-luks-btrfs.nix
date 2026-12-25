@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.disko-layout = {
+  flake.modules.nixos.disko-luks-btrfs = {
     imports = [ inputs.disko.nixosModules.disko ];
 
     disko.devices.disk.main = {

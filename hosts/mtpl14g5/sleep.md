@@ -33,7 +33,7 @@ Ruled out: dock Ethernet (`17ef:3082`) and dock USB audio (`17ef:30cf`), whose w
 
 ## Fix
 
-In `modules/hosts/mtpl14g5.nix` (the host module needs `{ lib, ... }:`):
+In `modules/hosts/mtpl14g5/sleep.nix`:
 
 ```nix
 let
