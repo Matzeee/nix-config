@@ -1,0 +1,27 @@
+Subject: usb: typec: ucsi: acpi: Add DMI quirk for ThinkPad L14 Gen 5 AMD
+
+The embedded controller claims that it can report alternate mode details.
+When it is asked for the alternate modes of a connected dock, it answers
+with zero bytes after about five seconds and drops the DisplayPort link
+in the meantime. Mask the capability with the quirk that Dell XPS already
+uses. There the firmware reports wrong modes, here it reports none.
+
+Needs ucsi_dell_ops, which is in Linux 6.18.69, 7.3.9, 7.4 and newer.
+
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -287,6 +287,14 @@
+ 		},
+ 		.driver_data = (void *)&ucsi_dell_ops,
+ 	},
++	{
++		.ident = "Lenovo ThinkPad L14 Gen 5 AMD",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "21L5"),
++		},
++		.driver_data = (void *)&ucsi_dell_ops,
++	},
+ 	{ }
+ };
+ 
