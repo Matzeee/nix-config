@@ -29,6 +29,11 @@ in
 
     networking.hostName = "mtpl14g5";
 
+    # The disk to erase and format. Only used for a new installation: an
+    # installed system finds its partitions by label and ignores this path.
+    # Before a reinstall, put in the real name, see docs/install.md.
+    disko.devices.disk.main.device = "/dev/disk/by-id/nvme-CHANGEME";
+
     # Keeps the picture on the Dell WD15 dock. Comment out for the original driver.
     hardware.dellWd15Patch.enable = true;
 

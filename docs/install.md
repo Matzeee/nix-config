@@ -31,14 +31,23 @@ something visible to check.
 nix-shell -p git
 git clone https://github.com/Matzeee/nix-config ~/nix-config
 cd ~/nix-config
-lsblk        # must match "device" in modules/system/disko-luks-btrfs.nix
+lsblk -o NAME,SIZE,MODEL              # which disk is it?
+ls -l /dev/disk/by-id/ | grep nvme    # its permanent name
 ```
 
-Comment out this line in `modules/hosts/mtpl14g5/host-mtpl14g5.nix`:
+Take the name that points to the whole disk (`nvme0n1`), not to a partition
+(`nvme0n1p1`). Names starting with `nvme-eui.` don't show the serial number in
+this public repo.
+
+Change two lines in `modules/hosts/mtpl14g5/host-mtpl14g5.nix`:
 
 ```nix
 # m.secureboot
+disko.devices.disk.main.device = "/dev/disk/by-id/nvme-...";
 ```
+
+With the placeholder `nvme-CHANGEME`, the next step stops with an error instead
+of erasing a disk. On an installed system, the line has no effect.
 
 Erase and format the disk. This asks for the new LUKS passphrase:
 
@@ -139,7 +148,7 @@ with the passphrase and run the same command with `--wipe-slot=tpm2` added.
    |---|---|
    | `m.base` | every machine |
    | `m.boot` | machines that boot via UEFI |
-   | `m.disko-luks-btrfs`, `m.btrfs` | one encrypted NVMe disk (`/dev/nvme0n1`) |
+   | `m.disko-luks-btrfs`, `m.btrfs` | one encrypted disk, set `disko.devices.disk.main.device` |
    | `m.laptop`, `m.laptop-power` | laptops; charge limits for ThinkPads |
    | `m.desktop-kde`, `m.home-manager` | desktops |
    | `m.secureboot` | after the first install |
