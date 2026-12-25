@@ -8,23 +8,24 @@
 # Only the small USB-C driver is rebuilt, not the whole kernel. It follows
 # boot.kernelPackages, so every boot entry gets a driver for its own kernel.
 #
-# The boot entry "no-dock-patch" is a fallback: the standard NixOS kernel with
-# its original driver.
+# Switched on in host-mtpl14g5.nix. While it is on, the boot entry
+# "no-dell-wd15-patch" is a fallback with the standard NixOS kernel and its
+# original driver.
 #
-# Remove this file and the patch once the kernel knows this laptop itself.
+# Remove this file, the .patch file and the line in host-mtpl14g5.nix once the
+# kernel knows this laptop itself.
 {
   flake.modules.nixos.host-mtpl14g5 = { config, lib, pkgs, ... }:
     let
-      # The switch. false = original driver in every boot entry.
-      usePatch = true;
+      cfg = config.hardware.dellWd15Patch;
 
       kernel = config.boot.kernelPackages.kernel;
       kernelBuild = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 
-      ucsi = pkgs.stdenv.mkDerivation {
+      ucsiPatched = pkgs.stdenv.mkDerivation {
         pname = "ucsi-thinkpad-l14g5";
         inherit (kernel) version src;
-        patches = [ ./ucsi-thinkpad-l14g5.patch ];
+        patches = [ ./ucsi-skip-alt-modes-l14g5.patch ];
 
         nativeBuildInputs = kernel.moduleBuildDependencies;
         hardeningDisable = [ "pic" "format" ];
@@ -40,24 +41,21 @@
         '';
       };
     in {
-      options.dockPatch.enable = lib.mkOption {
-        type = lib.types.bool;
-        default = usePatch;
-        description = "Whether to use the USB-C driver patched for the Dell WD15 dock.";
-      };
+      options.hardware.dellWd15Patch.enable =
+        lib.mkEnableOption "the patched USB-C driver for the Dell WD15 dock on the ThinkPad L14 Gen 5";
 
-      config = lib.mkIf config.dockPatch.enable {
+      config = lib.mkIf cfg.enable {
         assertions = [
           {
             assertion = lib.versionAtLeast kernel.version "6.18.69";
-            message = "dock-wd15.nix needs Linux 6.18.69 or newer. Run: nix flake update nixpkgs";
+            message = "hardware.dellWd15Patch needs Linux 6.18.69 or newer. Run: nix flake update nixpkgs";
           }
         ];
 
-        boot.extraModulePackages = [ ucsi ];
+        boot.extraModulePackages = [ ucsiPatched ];
 
-        specialisation.no-dock-patch.configuration = {
-          dockPatch.enable = false;
+        specialisation.no-dell-wd15-patch.configuration = {
+          hardware.dellWd15Patch.enable = lib.mkForce false;
           boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
         };
       };

@@ -29,6 +29,9 @@ in
 
     networking.hostName = "mtpl14g5";
 
+    # Keeps the picture on the Dell WD15 dock. Comment out for the original driver.
+    hardware.dellWd15Patch.enable = true;
+
     users.users.matthias = {
       isNormalUser = true;
       extraGroups = [ "wheel" "networkmanager" ];
