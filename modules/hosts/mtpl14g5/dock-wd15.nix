@@ -8,10 +8,16 @@
 # Only the small USB-C driver is rebuilt, not the whole kernel. It follows
 # boot.kernelPackages, so every boot entry gets a driver for its own kernel.
 #
+# The boot entry "no-dock-patch" is a fallback: the standard NixOS kernel with
+# its original driver.
+#
 # Remove this file and the patch once the kernel knows this laptop itself.
 {
   flake.modules.nixos.host-mtpl14g5 = { config, lib, pkgs, ... }:
     let
+      # The switch. false = original driver in every boot entry.
+      usePatch = true;
+
       kernel = config.boot.kernelPackages.kernel;
       kernelBuild = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 
@@ -34,13 +40,26 @@
         '';
       };
     in {
-      assertions = [
-        {
-          assertion = lib.versionAtLeast kernel.version "6.18.69";
-          message = "dock-wd15.nix needs Linux 6.18.69 or newer. Run: nix flake update nixpkgs";
-        }
-      ];
+      options.dockPatch.enable = lib.mkOption {
+        type = lib.types.bool;
+        default = usePatch;
+        description = "Whether to use the USB-C driver patched for the Dell WD15 dock.";
+      };
 
-      boot.extraModulePackages = [ ucsi ];
+      config = lib.mkIf config.dockPatch.enable {
+        assertions = [
+          {
+            assertion = lib.versionAtLeast kernel.version "6.18.69";
+            message = "dock-wd15.nix needs Linux 6.18.69 or newer. Run: nix flake update nixpkgs";
+          }
+        ];
+
+        boot.extraModulePackages = [ ucsi ];
+
+        specialisation.no-dock-patch.configuration = {
+          dockPatch.enable = false;
+          boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
+        };
+      };
     };
 }
