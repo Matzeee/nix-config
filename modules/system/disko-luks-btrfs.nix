@@ -12,7 +12,7 @@
         type = "gpt";
         partitions = {
           ESP = {
-            size = "1G";
+            size = "2G"; # only used when formatting; mtpl14g5 was installed with 1G
             type = "EF00";
             content = {
               type = "filesystem";

@@ -8,9 +8,9 @@
 # Only the small USB-C driver is rebuilt, not the whole kernel. It follows
 # boot.kernelPackages, so every boot entry gets a driver for its own kernel.
 #
-# Switched on in host-mtpl14g5.nix. While it is on, the boot entry
-# "no-dell-wd15-patch" is a fallback with the standard NixOS kernel and its
-# original driver.
+# Switched on in host-mtpl14g5.nix. For a boot entry with the original driver,
+# uncomment "specialisation" below. It is off because it needs its own initrd in
+# /boot for every build.
 #
 # Remove this file, the .patch file and the line in host-mtpl14g5.nix once the
 # kernel knows this laptop itself.
@@ -54,10 +54,10 @@
 
         boot.extraModulePackages = [ ucsiPatched ];
 
-        specialisation.no-dell-wd15-patch.configuration = {
-          hardware.dellWd15Patch.enable = lib.mkForce false;
-          boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
-        };
+        # specialisation.no-dell-wd15-patch.configuration = {
+        #   hardware.dellWd15Patch.enable = lib.mkForce false;
+        #   boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
+        # };
       };
     };
 }

@@ -178,4 +178,4 @@ sudo umount /mnt
 ```
 
 Reboot and choose a boot entry from before part 1. `/home` stays as it is now.
-Those entries disappear after 30 days or 10 newer builds.
+Those entries disappear after 30 days or 5 newer builds.
