@@ -7,7 +7,10 @@
         DisableTelemetry = true;
         DisablePocket = true;
       };
-      profiles.default = { };
+      profiles.default.settings = {
+        # Cache in RAM only. Tabs, cookies and logins are still saved to disk.
+        "browser.cache.disk.enable" = false;
+      };
     };
   };
 }
