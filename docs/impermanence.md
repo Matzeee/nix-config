@@ -107,6 +107,21 @@ To see what isn't kept:
 sudo find / -xdev -type f -not -path '/tmp/*' -not -path '/var/cache/*'
 ```
 
+## Skip the wipe once
+
+Choose the `keep-root` entry in the boot menu. It starts with the `/` of the
+previous boot and is otherwise identical: `/persist` is used as always, and
+changes to Wi-Fi or passwords are kept. The next normal boot wipes again.
+
+Useful when a reboot is due before new data in `/var/lib` was copied to
+`/persist`, or to look at what a crashed system left in `/`.
+
+To check which one is running:
+
+```sh
+grep -o impermanence.keep-root /proc/cmdline    # prints nothing after a normal boot
+```
+
 ## Get a lost file back
 
 ```sh

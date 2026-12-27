@@ -35,6 +35,9 @@
         { directory = "/root/.cache/nix"; mode = "0700"; }
       ];
 
+      # Kernel parameter that skips the wipe for one boot
+      keepRoot = "impermanence.keep-root";
+
       # Identifies this installation, for example in the journal
       machineId = "/etc/machine-id";
 
@@ -104,6 +107,13 @@
           fi
         '';
 
+        # Extra boot entry that keeps the "/" of the previous boot. /persist is used
+        # as always. Only a kernel parameter differs, so the entry shares kernel
+        # and initrd with the normal one and needs hardly any space in /boot.
+        specialisation = lib.mkIf cfg.wipeRoot {
+          keep-root.configuration.boot.kernelParams = [ keepRoot ];
+        };
+
         # Runs after the LUKS prompt and before "/" is mounted. If it fails, the
         # machine still boots, with the "/" of the previous boot.
         boot.initrd.systemd.services.wipe-root = lib.mkIf cfg.wipeRoot {
@@ -116,6 +126,7 @@
             "local-fs-pre.target" # a resume from hibernation comes first
           ];
           unitConfig.DefaultDependencies = false;
+          unitConfig.ConditionKernelCommandLine = "!${keepRoot}";
           serviceConfig.Type = "oneshot";
           script = ''
             top=/btrfs-top
