@@ -40,7 +40,8 @@ in
 
     # true: start with an empty "/" at every boot. Turn on only after part 1 of
     # docs/impermanence.md. Belongs to m.impermanence, comment out both together.
-    impermanence.wipeRoot = false;
+    #impermanence.wipeRoot = false;
+    impermanence.wipeRoot = true;
 
     users.users.matthias = {
       isNormalUser = true;
