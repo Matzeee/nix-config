@@ -65,7 +65,7 @@
         };
 
         # /etc/shadow is gone after every boot, so passwords come from files.
-        # "passwd" has no lasting effect any more, see docs/impermanence.md.
+        # "passwd" has no lasting effect any more, use "passwd-permanent".
         users.mutableUsers = false;
         users.users.root.hashedPasswordFile = "/persist/passwords/root";
 

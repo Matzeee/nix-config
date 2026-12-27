@@ -121,12 +121,17 @@ sudo umount /mnt
 `passwd` only lasts until the next reboot or rebuild. Instead:
 
 ```sh
-sudo sh -c 'umask 077; mkpasswd > /persist/passwords/new && mv /persist/passwords/new /persist/passwords/matthias'
-sudo nixos-rebuild switch --flake .#mtpl14g5
+passwd-permanent          # your own password
+passwd-permanent root     # another user's
 ```
 
-It asks only once, so test the new password with `sudo -k; sudo true` before
-closing the terminal.
+It applies at once, no rebuild needed. Test it with `sudo -k; sudo true` before
+closing the terminal. If KWallet asks for a password after the next login, give
+it the new one too: System Settings > KDE Wallet > open the wallet manager >
+Change Password.
+
+The command comes from `modules/system/passwd-permanent.nix`. Delete that file
+once the passwords come from somewhere else, such as sops-nix.
 
 ## Undo it
 
