@@ -6,6 +6,8 @@
     disko.devices.disk.main = {
       type = "disk";
       # "device" is set in each machine's host file
+      # device = "/dev/disk/by-id/nvme-CHANGEME";
+      # device = "/dev/nvme0n1";
       content = {
         type = "gpt";
         partitions = {
