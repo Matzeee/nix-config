@@ -10,6 +10,8 @@ The order matters:
 2. **Turn on Secure Boot.** Create the keys, uncomment `m.secureboot`, enroll.
 3. **Set up the TPM unlock.** It is tied to the Secure Boot state (PCR 7), so
    doing it earlier would be wasted.
+4. **Set up impermanence.** It needs the passwords and the Secure Boot keys, so
+   it comes last.
 
 ## Before you start
 
@@ -39,10 +41,12 @@ Take the name that points to the whole disk (`nvme0n1`), not to a partition
 (`nvme0n1p1`). Names starting with `nvme-eui.` don't show the serial number in
 this public repo.
 
-Change two lines in `modules/hosts/mtpl14g5/host-mtpl14g5.nix`:
+Change these lines in `modules/hosts/mtpl14g5/host-mtpl14g5.nix`:
 
 ```nix
 # m.secureboot
+# m.impermanence
+# impermanence.wipeRoot = true;
 disko.devices.disk.main.device = "/dev/disk/by-id/nvme-...";
 ```
 
@@ -67,8 +71,9 @@ sudo nixos-enter --root /mnt -c 'passwd matthias'
 reboot
 ```
 
-After the reboot, clone the repo to `~/nix-config` again and comment out
-`m.secureboot` once more until the next section.
+After the reboot, clone the repo to `~/nix-config` again and comment out the
+same lines once more. `m.secureboot` comes back in the next section, the other
+two in section 4.
 
 ## 2. Turn on Secure Boot
 
@@ -125,7 +130,13 @@ The passphrase keeps working as a fallback. Don't remove it.
 If the PIN stops working after a BIOS update or a Secure Boot change, start
 with the passphrase and run the same command with `--wipe-slot=tpm2` added.
 
-## 4. Check
+## 4. Set up impermanence
+
+Uncomment `m.impermanence`, add `impermanence.wipeRoot = false;` and follow
+[impermanence.md](impermanence.md#set-it-up). Skip folders in the copy command
+that don't exist yet.
+
+## 5. Check
 
 - The LUKS prompt accepts the PIN, and the passphrase as well.
 - `bootctl status` says Secure Boot is enabled.
@@ -149,6 +160,7 @@ with the passphrase and run the same command with `--wipe-slot=tpm2` added.
    | `m.base` | every machine |
    | `m.boot` | machines that boot via UEFI |
    | `m.disko-luks-btrfs`, `m.btrfs` | one encrypted disk, set `disko.devices.disk.main.device` |
+   | `m.impermanence` | with `m.disko-luks-btrfs`, after the first install, see [impermanence.md](impermanence.md) |
    | `m.laptop`, `m.laptop-power` | laptops; charge limits for ThinkPads |
    | `m.desktop-kde`, `m.home-manager` | desktops |
    | `m.secureboot` | after the first install |

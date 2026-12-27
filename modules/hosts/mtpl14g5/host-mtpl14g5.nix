@@ -15,6 +15,7 @@ in
       m.desktop-kde
       m.home-manager
       m.secureboot   # comment out for a first install, see docs/install.md
+      m.impermanence # comment out for a first install, see docs/install.md
 
       # No L14 Gen 5 profile exists in nixos-hardware; generic modules instead.
       # (lenovo-thinkpad-l14-amd targets the first-generation L14 AMD.)
@@ -37,8 +38,13 @@ in
     # Keeps the picture on the Dell WD15 dock. Comment out for the original driver.
     hardware.dellWd15Patch.enable = true;
 
+    # true: start with an empty "/" at every boot. Turn on only after part 1 of
+    # docs/impermanence.md. Belongs to m.impermanence, comment out both together.
+    impermanence.wipeRoot = false;
+
     users.users.matthias = {
       isNormalUser = true;
+      hashedPasswordFile = "/persist/passwords/matthias"; # see docs/impermanence.md
       extraGroups = [ "wheel" "networkmanager" ];
     };
 
