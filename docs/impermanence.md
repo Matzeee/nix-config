@@ -39,7 +39,7 @@ Two parts, each with its own reboot. Part 1 deletes nothing. Continue with part
 3. Copy the data. It should print nothing:
 
    ```sh
-   for p in /var/lib/{sbctl,bluetooth,nixos,NetworkManager,systemd,fwupd,upower,amd-s2idle,plasmalogin} \
+   for p in /var/lib/{sbctl,bluetooth,nixos,NetworkManager,systemd,fwupd,upower,amd-s2idle,plasmalogin,AccountsService} \
      /etc/NetworkManager/system-connections /etc/machine-id /root/.cache/nix
    do sudo cp -a --parents "$p" /persist/ || echo "FAILED: $p"; done
    ```
