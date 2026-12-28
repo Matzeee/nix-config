@@ -4,9 +4,13 @@
     home.stateVersion = "26.11";
     programs.git = {
       enable = true;
-      settings.user = {
-        name = "Matzeee";
-        email = "6171490+Matzeee@users.noreply.github.com";
+      settings = {
+        user = {
+          name = "Matzeee";
+          email = "6171490+Matzeee@users.noreply.github.com";
+        };
+        log.follow = true;         # git log on one file follows renames
+        diff.renames = "copies";   # also detect copies, not only renames
       };
     };
   };
