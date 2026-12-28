@@ -22,7 +22,10 @@
       useUserPackages = true;
       users.matthias.imports = [
         config.flake.modules.homeManager.base
+        config.flake.modules.homeManager.cli
         config.flake.modules.homeManager.firefox
+        config.flake.modules.homeManager.fish
+        config.flake.modules.homeManager.vscodium
       ];
     };
   };

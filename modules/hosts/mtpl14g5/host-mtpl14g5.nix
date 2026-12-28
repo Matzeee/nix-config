@@ -14,6 +14,7 @@ in
       m.laptop-power
       m.desktop-kde
       m.home-manager
+      m.cli
       m.secureboot   # comment out for a first install, see docs/install.md
       m.impermanence # comment out for a first install, see docs/install.md
 
