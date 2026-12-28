@@ -1,7 +1,7 @@
 {
   flake.modules.nixos.host-mtpl14g5 = { lib, pkgs, ... }:
     let
-      # see hosts/mtpl14g5/sleep.md
+      # see sleep-l14g5.md
 
       # Always allowed to wake, even if not keyboard-only ("vendor:product" from lsusb)
       usbWakeAllow = [ ];
