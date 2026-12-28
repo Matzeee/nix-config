@@ -17,6 +17,11 @@
     # default). A host can turn it off with "zramSwap.enable = false;".
     zramSwap.enable = lib.mkDefault true;
 
+    # Emergency reboot via Alt+PrtSc + S, U, B (QWERTZ positions):
+    # only sync (16), remount read-only (32), reboot/poweroff (128).
+    # Process-killing (64) stays off so the lock screen can't be killed.
+    boot.kernel.sysctl."kernel.sysrq" = 176;
+
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
     nix.gc = {
       automatic = true;
