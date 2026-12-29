@@ -170,9 +170,9 @@ that don't exist yet.
 5. On the new machine, started from the USB stick, create the hardware file:
 
    ```sh
-   mkdir -p hosts/<name>
+   mkdir -p modules/hosts/<name>
    nixos-generate-config --no-filesystems --show-hardware-config \
-     > hosts/<name>/hardware-configuration.nix
+     > modules/hosts/<name>/_hardware-configuration.nix
    ```
 
 6. Run `git add -A`. Nix ignores files that git doesn't know.
