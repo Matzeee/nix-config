@@ -36,12 +36,13 @@ Two parts, each with its own reboot. Part 1 deletes nothing. Continue with part
    sudo grep -c '^\$' /persist/passwords/matthias    # has to print 1
    ```
 
-3. Copy the data. It should print nothing:
+3. Copy the data. Open a root shell first with `run0`, otherwise it asks for the
+   password for every folder. It should print nothing:
 
    ```sh
    for p in /var/lib/{sbctl,bluetooth,nixos,NetworkManager,systemd,fwupd,upower,amd-s2idle,plasmalogin,AccountsService} \
      /etc/NetworkManager/system-connections /etc/machine-id /root/.cache/nix
-   do sudo cp -a --parents "$p" /persist/ || echo "FAILED: $p"; done
+   do cp -a --parents "$p" /persist/ || echo "FAILED: $p"; done
    ```
 
 4. Build with `impermanence.wipeRoot = false;` and reboot. Use `boot`, not
@@ -140,7 +141,7 @@ passwd-permanent          # your own password
 passwd-permanent root     # another user's
 ```
 
-It applies at once, no rebuild needed. Test it with `sudo -k; sudo true` before
+It applies at once, no rebuild needed. Test it with `run0 true` before
 closing the terminal. If KWallet asks for a password after the next login, give
 it the new one too: System Settings > KDE Wallet > open the wallet manager >
 Change Password.
