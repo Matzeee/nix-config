@@ -11,6 +11,12 @@
       files = lib.filterAttrs (_: file: file != null)
         (lib.mapAttrs (_: user: user.hashedPasswordFile) config.users.users);
 
+      # run0 where it is turned on (run0.nix), otherwise sudo
+      elevate =
+        if config.security.run0.enable
+        then "${config.systemd.package}/bin/run0"
+        else "${config.security.wrapperDir}/sudo";
+
       passwd-permanent = pkgs.writeShellScriptBin "passwd-permanent" ''
         set -euo pipefail
 
@@ -21,7 +27,7 @@
 
         # Changing the file needs root. Without a name, change your own password.
         if [ "$EUID" -ne 0 ]; then
-          exec ${config.security.wrapperDir}/sudo "$0" "''${1:-$USER}"
+          exec ${elevate} "$0" "''${1:-$USER}"
         fi
         user=''${1:-''${SUDO_USER:-root}}
 
