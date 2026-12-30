@@ -7,7 +7,8 @@
     users.users.matthias.shell = pkgs.fish; # root keeps bash
 
     # "nh os switch" from any folder. Daily, "nh clean all" deletes old builds
-    # and "result" links: it keeps 30 days, at least 4 builds and at most 8.
+    # and "result" links: it keeps 30 days and at least 4 builds. The boot
+    # menu has its own limit, see boot.nix.
     programs.nh = {
       enable = true;
       flake = "/home/matthias/nix-config";
@@ -19,19 +20,8 @@
     };
     nix.gc.automatic = false; # replaced by nh clean, see base.nix for the rest
 
-    systemd.services.nh-clean = {
-      # nh has no upper limit, so cut the system builds down to 8 first
-      preStart = "${config.nix.package}/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations +8";
-      # As for nix.optimise: only on AC power and in the background. A run
-      # skipped on battery is retried the next day.
-      unitConfig.ConditionACPower = true;
-      restartIfChanged = false;
-      serviceConfig = {
-        Nice = 19;
-        CPUSchedulingPolicy = "idle";
-        IOSchedulingClass = "idle";
-      };
-    };
+    # Like nix.optimise. A run skipped on battery is retried the next day.
+    systemd.services.nh-clean.unitConfig.ConditionACPower = true;
 
     # programs.sniffnet.enable = true; # network traffic, graphical
 
