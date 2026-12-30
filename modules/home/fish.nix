@@ -23,6 +23,11 @@
         nrd = "nh os build";    # only build and show what would change
         nrr = "nh os rollback"; # back to the previous build
         nri = "nh os info";     # list the builds
+        # The same without network, with an "o" at the end
+        nrso = "nh os switch --offline";
+        nrbo = "nh os boot --offline";
+        nrto = "nh os test --offline";
+        nrdo = "nh os build --offline";
         nfu = "nix flake update --flake ~/nix-config";
         nse = "nh search";      # find a package
         nsh = {                 # try a package without installing it
