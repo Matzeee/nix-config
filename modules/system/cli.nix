@@ -7,21 +7,25 @@
     users.users.matthias.shell = pkgs.fish; # root keeps bash
 
     # "nh os switch" from any folder. Daily, "nh clean all" deletes old builds
-    # and "result" links: it keeps 30 days and at least 4 builds. The boot
-    # menu has its own limit, see boot.nix.
+    # and "result" links: it keeps 30 days, but at least 5 and at most 10
+    # builds. Summary of all limits: docs/cleanup.md
     programs.nh = {
       enable = true;
       flake = "/home/matthias/nix-config";
       clean = {
         enable = true;
         dates = "daily";
-        extraArgs = "--keep-since 30d --keep 4";
+        extraArgs = "--keep-since 30d --keep 5";
       };
     };
     nix.gc.automatic = false; # replaced by nh clean, see base.nix for the rest
 
-    # Like nix.optimise. A run skipped on battery is retried the next day.
-    systemd.services.nh-clean.unitConfig.ConditionACPower = true;
+    systemd.services.nh-clean = {
+      # nh has no option for a maximum
+      preStart = "${config.nix.package}/bin/nix-env --profile /nix/var/nix/profiles/system --delete-generations +10";
+      # Like nix.optimise. A run skipped on battery is retried the next day.
+      unitConfig.ConditionACPower = true;
+    };
 
     # programs.sniffnet.enable = true; # network traffic, graphical
 

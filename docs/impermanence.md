@@ -179,5 +179,4 @@ sudo umount /mnt
 ```
 
 Reboot and choose a boot entry from before part 1. `/home` stays as it is now.
-The menu only lists the newest 5 builds. Builds older than 30 days are deleted,
-except for the newest 4. (The old `/` copies in `old_roots` are separate.)
+The menu only lists the newest 5 builds, see [Cleanup](cleanup.md).
