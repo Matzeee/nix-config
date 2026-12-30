@@ -28,6 +28,9 @@
       dates = "weekly";
       options = "--delete-older-than 30d";
     };
+    # Hard-links identical files in the store. btrfs only compresses, it doesn't
+    # deduplicate by itself. Runs daily in the background, only on AC power.
+    nix.optimise.automatic = true;
 
     environment.systemPackages = with pkgs; [ git ];
   };
