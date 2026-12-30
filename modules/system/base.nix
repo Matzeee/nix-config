@@ -23,11 +23,15 @@
     boot.kernel.sysctl."kernel.sysrq" = 176;
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
+    # Machines with the cli module clean up with nh instead
     nix.gc = {
-      automatic = true;
+      automatic = lib.mkDefault true;
       dates = "weekly";
       options = "--delete-older-than 30d";
     };
+    # Hard-links identical files in the store. btrfs only compresses, it doesn't
+    # deduplicate by itself. Runs daily in the background, only on AC power.
+    nix.optimise.automatic = true;
 
     environment.systemPackages = with pkgs; [ git ];
   };
