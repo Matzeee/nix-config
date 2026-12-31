@@ -28,6 +28,8 @@
       systemd.services."btrfs-scrub@" = {
         unitConfig.ConditionACPower = true;
         serviceConfig = {
+          # Interrupted, for example by sleep. Not a failure, it is tried again
+          SuccessExitStatus = 1;
           # Skip while the last finished scrub is recent
           ExecCondition = pkgs.writeShellScript "btrfs-scrub-due" ''
             PATH=${lib.makeBinPath [ pkgs.coreutils ]}
