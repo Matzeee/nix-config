@@ -12,7 +12,7 @@
     ];
 
     # Phone: files, clipboard, notifications. Opens ports 1714-1764.
-    programs.kdeconnect.enable = true;
+    # programs.kdeconnect.enable = true;
 
     # services.printing.enable = true; # also persist /var/lib/cups
 
