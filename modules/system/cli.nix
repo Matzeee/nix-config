@@ -18,6 +18,8 @@
         extraArgs = "--keep-since 30d --keep 5";
       };
     };
+    environment.variables.NH_ASK = "1"; # confirm before applying
+
     nix.gc.automatic = false; # replaced by nh clean, see base.nix for the rest
 
     systemd.services.nh-clean = {

@@ -17,6 +17,7 @@
         cat = "bat";
 
         # NixOS. nh finds ~/nix-config by itself, see modules/system/cli.nix
+        ngl = "cd ~/nix-config && git pull";
         nrs = "nh os switch";   # now and at every boot
         nrb = "nh os boot";     # from the next boot on
         nrt = "nh os test";     # now, gone after a reboot
@@ -34,6 +35,10 @@
           expansion = "nix shell nixpkgs#%";
           setCursor = true;
         };
+
+        fwr = "fwupdmgr refresh";
+        fwd = "fwupdmgr get-devices";
+        fwu = "fwupdmgr get-updates";
       };
     };
   };
