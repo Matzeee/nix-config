@@ -40,7 +40,7 @@ Two parts, each with its own reboot. Part 1 deletes nothing. Continue with part
    password for every folder. It should print nothing:
 
    ```sh
-   for p in /var/lib/{sbctl,bluetooth,nixos,NetworkManager,systemd,fwupd,upower,amd-s2idle,plasmalogin,AccountsService} \
+   for p in /var/lib/{sbctl,btrfs,bluetooth,nixos,NetworkManager,systemd,fwupd,upower,amd-s2idle,plasmalogin,AccountsService} \
      /etc/NetworkManager/system-connections /etc/machine-id /root/.cache/nix
    do cp -a --parents "$p" /persist/ || echo "FAILED: $p"; done
    ```

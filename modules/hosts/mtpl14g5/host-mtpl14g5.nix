@@ -11,8 +11,11 @@ in
       m.laptop
       m.disko-luks-btrfs
       m.btrfs
+      m.snapshots
       m.laptop-power
+      m.fingerprint
       m.desktop-kde
+      m.update-reminder
       m.home-manager
       m.cli
       m.run0

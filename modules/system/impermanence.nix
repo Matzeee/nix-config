@@ -25,6 +25,9 @@
         "/var/lib/systemd" # timers (garbage collection, scrub), backlight, random seed
         "/var/lib/AccountsService" # user picture
         "/var/lib/fwupd"
+        "/var/lib/btrfs" # when the last scrub finished
+        "/var/lib/boltd" # known Thunderbolt devices
+        { directory = "/var/lib/fprint"; mode = "0700"; } # fingerprints
         "/var/lib/upower" # battery history
         "/var/lib/amd-s2idle" # sleep measurements
         # Login screen: monitor arrangement, theme, keyboard
