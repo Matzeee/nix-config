@@ -7,6 +7,7 @@ What is deleted automatically, and when. A "build" is one NixOS generation.
 | Builds on disk | 30 days, but at least 5 and at most 10 | daily, on AC power | `modules/system/cli.nix` |
 | Builds in the boot menu | the newest 5 | at every rebuild | `modules/system/boot.nix` |
 | `result` links and direnv environments | 30 days | with the builds | `modules/system/cli.nix` |
+| Snapshots of `/home` | 10 hourly, 7 daily, 4 weekly | daily | `modules/system/snapshots.nix` |
 | Old copies of `/` | 30 days, but at least the last 5 | at every boot | `modules/system/impermanence.nix` |
 
 - **Builds on disk:** `nh clean` deletes old builds, then every package nothing
